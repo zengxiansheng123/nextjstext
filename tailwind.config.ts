@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import { heroui } from '@heroui/react';
 
 export default {
   darkMode: ["class"],
@@ -7,6 +8,12 @@ export default {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
+    './src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/@heroui/react/dist/**/*.{js,ts,jsx,tsx}', // ⭐ 扫组件源码
+    './node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}' // ⭐ 扫主题变量
+  ],
+  safelist: [
+    { pattern: /heroui-(button|input|card|badge|avatar)/ }, // 保留所有组件类
   ],
   theme: {
     extend: {
@@ -59,5 +66,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"),heroui()],
 } satisfies Config;
